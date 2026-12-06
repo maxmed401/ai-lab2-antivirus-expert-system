@@ -1,0 +1,689 @@
+{
+  "meta": {
+    "title": "База знань експертної системи вибору антивірусного рішення",
+    "version": "1.0",
+    "author": "Кулинич Дмитро Андрійович, група КН-2528Б",
+    "discipline": "Системи штучного інтелекту",
+    "description": "Продукційна база знань: кожне правило описує експертне судження «якщо профіль мережі має такі ознаки, то на користь цих рішень додається вага». Правила зберігаються окремо від коду виведення.",
+    "scoring_note": "Бали додаються за кожне правило, усі умови якого виконані. Для критерію risks умова вважається виконаною, якщо хоча б один обраний ризик входить до списку правила. Відсоток відповідності рахується відносно рішення-лідера рейтингу."
+  },
+  "criteria_order": [
+    "scale",
+    "os",
+    "servers",
+    "admin_mode",
+    "risks",
+    "priority",
+    "budget",
+    "admin_staff"
+  ],
+  "criteria": {
+    "scale": {
+      "label": "Масштаб мережі",
+      "type": "single",
+      "prompt": "Скільки пристроїв налічує мережа організації?",
+      "options": {
+        "small": "Мала (до 50 пристроїв)",
+        "medium": "Середня (50–500 пристроїв)",
+        "large": "Велика (понад 500 пристроїв)"
+      }
+    },
+    "os": {
+      "label": "Операційні системи",
+      "type": "single",
+      "prompt": "Які операційні системи переважають у мережі?",
+      "options": {
+        "windows": "Лише Windows",
+        "linux": "Переважно Linux (сервери, поштові шлюзи)",
+        "mixed": "Змішане середовище (Windows + Linux/macOS)"
+      }
+    },
+    "servers": {
+      "label": "Сервери",
+      "type": "single",
+      "prompt": "Чи є в мережі сервери, які треба захищати?",
+      "options": {
+        "yes": "Так, є серверна інфраструктура",
+        "no": "Ні, лише робочі станції"
+      }
+    },
+    "admin_mode": {
+      "label": "Спосіб адміністрування",
+      "type": "single",
+      "prompt": "Як зараз адмініструються робочі місця?",
+      "options": {
+        "central": "Централізовано (єдина консоль керування)",
+        "manual": "Вручну, по одному комп'ютеру"
+      }
+    },
+    "risks": {
+      "label": "Основні ризики",
+      "type": "multi",
+      "prompt": "Які загрози є головними для організації? (можна кілька)",
+      "options": {
+        "phishing": "Фішинг і шкідливі вкладення",
+        "ransomware": "Шифрувальники (ransomware)",
+        "apt": "Цілеспрямовані APT-атаки",
+        "insider": "Внутрішній зловмисник / витік даних"
+      }
+    },
+    "priority": {
+      "label": "Головний пріоритет",
+      "type": "single",
+      "prompt": "Що для організації найважливіше у виборі рішення?",
+      "options": {
+        "cost": "Мінімальна вартість",
+        "ease": "Простота впровадження і супроводу",
+        "detection": "Максимальна якість виявлення",
+        "compliance": "Відповідність вимогам і звітність (compliance)"
+      }
+    },
+    "budget": {
+      "label": "Бюджет",
+      "type": "single",
+      "prompt": "Який річний бюджет на антивірусний захист?",
+      "options": {
+        "low": "Низький (до 100 USD на рік на 10 ПК)",
+        "medium": "Середній (100–1000 USD на рік на 10 ПК)",
+        "high": "Високий (понад 1000 USD на рік на 10 ПК)"
+      }
+    },
+    "admin_staff": {
+      "label": "Адміністратор",
+      "type": "single",
+      "prompt": "Чи є виділений ІТ-адміністратор для супроводу захисту?",
+      "options": {
+        "yes": "Так, є виділений адміністратор",
+        "partial": "Частково (адміністратор займається й іншими задачами)",
+        "no": "Немає, підтримка «за сумісництвом»"
+      }
+    }
+  },
+  "solutions": {
+    "ms_defender": {
+      "name": "Microsoft Defender for Business",
+      "vendor": "Microsoft",
+      "license": "Комерційна (входить до Microsoft 365 Business Premium)",
+      "deployment": "Хмарний портал Microsoft 365 + вбудований агент Windows",
+      "summary": "Швидкий старт для Windows-мереж: керування з порталу Microsoft 365, базовий EDR, антивірус і захист від фішингу в пошті.",
+      "best_for": "Малі та середні Windows-мережі без виділеного ІТ-персоналу"
+    },
+    "eset": {
+      "name": "ESET PROTECT",
+      "vendor": "ESET",
+      "license": "Комерційна",
+      "deployment": "Локальна або хмарна консоль ESET PROTECT",
+      "summary": "Зрілий антивірус із гнучкими політиками, помірною ціною та низьким навантаженням на кінцеві точки; EDR постачається окремим модулем.",
+      "best_for": "Малі й середні мережі з Windows/Linux та централізованим керуванням"
+    },
+    "bitdefender": {
+      "name": "Bitdefender GravityZone",
+      "vendor": "Bitdefender",
+      "license": "Комерційна",
+      "deployment": "Хмарна або локальна консоль GravityZone",
+      "summary": "Єдина політика для Windows, macOS і Linux, сильний поведінковий захист від ransomware та зручні звіти для аудиту.",
+      "best_for": "Середні мережі зі змішаними ОС, серверами й вимогами до звітності"
+    },
+    "kaspersky": {
+      "name": "Kaspersky Endpoint Security",
+      "vendor": "Kaspersky",
+      "license": "Комерційна",
+      "deployment": "Kaspersky Security Center (локально або в хмарі)",
+      "summary": "Потужний захист кінцевих точок і серверів, гнучкі політики, докладна звітність; слід враховувати регуляторні обмеження щодо постачальника.",
+      "best_for": "Середні й великі мережі з централізованим керуванням та вимогами комплаєнсу"
+    },
+    "sophos": {
+      "name": "Sophos Intercept X",
+      "vendor": "Sophos",
+      "license": "Комерційна",
+      "deployment": "Хмарна консоль Sophos Central",
+      "summary": "Anti-phishing, захист від ransomware (CryptoGuard) і XDR-модуль; просте керування з єдиної хмарної консолі.",
+      "best_for": "Середні мережі з акцентом на ransomware, фішинг і швидке реагування"
+    },
+    "crowdstrike": {
+      "name": "CrowdStrike Falcon",
+      "vendor": "CrowdStrike",
+      "license": "Комерційна (преміальний сегмент)",
+      "deployment": "Хмарна SaaS-платформа Falcon",
+      "summary": "EDR/XDR на основі телеметрії та поведінкового аналізу, мінімальне навантаження на кінцеві точки, розслідування інцидентів і threat hunting.",
+      "best_for": "Великі мережі з APT-ризиками та пріоритетом максимального виявлення"
+    },
+    "clamav": {
+      "name": "ClamAV",
+      "vendor": "Cisco Talos (open source)",
+      "license": "Безкоштовна (GPL)",
+      "deployment": "Локальний демон, ручне налаштування",
+      "summary": "Антивірус з відкритим кодом для Linux і поштових шлюзів; немає централізованої консолі, EDR та поведінкового аналізу.",
+      "best_for": "Бюджетні Linux-середовища, поштові шлюзи, допоміжний рівень захисту"
+    },
+    "trellix": {
+      "name": "Trellix Endpoint Security",
+      "vendor": "Trellix (McAfee Enterprise)",
+      "license": "Комерційна (корпоративний сегмент)",
+      "deployment": "Trellix ePolicy Orchestrator (on-prem) або хмарна консоль",
+      "summary": "Корпоративна платформа з глибоким контролем політик і звітністю для регульованих галузей; складніше впровадження і супровід.",
+      "best_for": "Великі організації з регульованими вимогами та зрілим SOC"
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "name": "Мала мережа (до 50 пристроїв)",
+      "weight": 24,
+      "conditions": { "scale": ["small"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "У невеликій мережі достатньо вбудованих або безкоштовних засобів: витрати на складну платформу не виправдані."
+    },
+    {
+      "id": "R02",
+      "name": "Недорогі пакети для малого бізнесу",
+      "weight": 10,
+      "conditions": { "scale": ["small"] },
+      "targets": ["eset", "kaspersky"],
+      "explanation": "ESET і Kaspersky пропонують недорогі пакети для малого бізнесу з базовим централізованим керуванням."
+    },
+    {
+      "id": "R03",
+      "name": "Середня мережа потребує керованого захисту",
+      "weight": 18,
+      "conditions": { "scale": ["medium"] },
+      "targets": ["eset", "bitdefender", "kaspersky", "sophos", "crowdstrike"],
+      "explanation": "Середній бізнес потребує централізованого керування та захисту серверів — це базова модель для ESET, Bitdefender, Kaspersky, Sophos і Falcon."
+    },
+    {
+      "id": "R04",
+      "name": "Велика мережа: корпоративні платформи",
+      "weight": 20,
+      "conditions": { "scale": ["large"] },
+      "targets": ["crowdstrike", "sophos", "trellix", "bitdefender", "eset"],
+      "explanation": "Великі мережі вимагають масштабованої консолі, рольової моделі доступу та звітності — це сильні сторони корпоративних платформ."
+    },
+    {
+      "id": "R05",
+      "name": "Велика мережа: спрощені рішення не масштабуються",
+      "weight": -14,
+      "conditions": { "scale": ["large"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "Спрощені рішення не масштабуються на сотні вузлів: ручне розгортання й відсутність єдиної консолі створюють некеровані прогалини."
+    },
+    {
+      "id": "R06",
+      "name": "Однорідна Windows-мережа",
+      "weight": 20,
+      "conditions": { "os": ["windows"] },
+      "targets": ["ms_defender", "eset", "kaspersky", "bitdefender"],
+      "explanation": "Для однорідної Windows-мережі достатньо рішення з глибокою інтеграцією в ОС, без витрат на підтримку інших платформ."
+    },
+    {
+      "id": "R07",
+      "name": "Підтримка Linux-серверів",
+      "weight": 20,
+      "conditions": { "os": ["linux"] },
+      "targets": ["clamav", "kaspersky", "eset", "trellix"],
+      "explanation": "ClamAV, Kaspersky, ESET і Trellix мають перевірені агенти для Linux-серверів і поштових шлюзів."
+    },
+    {
+      "id": "R08",
+      "name": "Defender for Business не покриває Linux",
+      "weight": -16,
+      "conditions": { "os": ["linux"] },
+      "targets": ["ms_defender"],
+      "explanation": "Microsoft Defender for Business орієнтований на Windows і не закриває Linux-сервери."
+    },
+    {
+      "id": "R09",
+      "name": "Змішане середовище",
+      "weight": 16,
+      "conditions": { "os": ["mixed"] },
+      "targets": ["bitdefender", "eset", "sophos", "kaspersky", "clamav"],
+      "explanation": "Змішане середовище вимагає єдиної політики для Windows, Linux і macOS — це сильна сторона Bitdefender, ESET, Sophos і Kaspersky."
+    },
+    {
+      "id": "R10",
+      "name": "Змішане середовище: обмеження Defender",
+      "weight": -8,
+      "conditions": { "os": ["mixed"] },
+      "targets": ["ms_defender"],
+      "explanation": "Для змішаного середовища можливостей Microsoft Defender for Business недостатньо."
+    },
+    {
+      "id": "R11",
+      "name": "Наявність серверної інфраструктури",
+      "weight": 10,
+      "conditions": { "servers": ["yes"] },
+      "targets": ["bitdefender", "sophos", "kaspersky", "eset", "crowdstrike"],
+      "explanation": "Наявність серверів підвищує вимоги до захисту й керування — корпоративні платформи мають окремі серверні політики."
+    },
+    {
+      "id": "R12",
+      "name": "Сервери: слабкий захист у простих рішень",
+      "weight": -6,
+      "conditions": { "servers": ["yes"] },
+      "targets": ["clamav", "ms_defender"],
+      "explanation": "ClamAV і Defender for Business не дають повноцінного захисту серверної інфраструктури."
+    },
+    {
+      "id": "R13",
+      "name": "Централізоване адміністрування",
+      "weight": 14,
+      "conditions": { "admin_mode": ["central"] },
+      "targets": ["eset", "bitdefender", "sophos", "kaspersky", "crowdstrike"],
+      "explanation": "Централізоване керування — ключова вимога: єдина консоль дозволяє швидко реагувати на інциденти."
+    },
+    {
+      "id": "R14",
+      "name": "Централізація: немає єдиної консолі",
+      "weight": -12,
+      "conditions": { "admin_mode": ["central"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "За централізованого адміністрування відсутність єдиної консолі в ClamAV і Defender for Business ускладнює контроль."
+    },
+    {
+      "id": "R15",
+      "name": "Ручне адміністрування",
+      "weight": 16,
+      "conditions": { "admin_mode": ["manual"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "За ручного адміністрування виграють рішення, які працюють «з коробки» без окремого сервера керування."
+    },
+    {
+      "id": "R16",
+      "name": "Ручне адміністрування: консоль не налаштована",
+      "weight": -6,
+      "conditions": { "admin_mode": ["manual"] },
+      "targets": ["eset", "bitdefender"],
+      "explanation": "ESET і Bitdefender розкривають потенціал лише з налаштованою консоллю керування."
+    },
+    {
+      "id": "R17",
+      "name": "Ризик фішингу",
+      "weight": 16,
+      "conditions": { "risks": ["phishing"] },
+      "targets": ["sophos", "eset", "kaspersky", "bitdefender", "ms_defender"],
+      "explanation": "Захист від фішингу потребує поштових фільтрів і веб-репутації, які є в Sophos, ESET, Kaspersky, Bitdefender і Defender."
+    },
+    {
+      "id": "R18",
+      "name": "Ризик шифрувальників",
+      "weight": 20,
+      "conditions": { "risks": ["ransomware"] },
+      "targets": ["sophos", "bitdefender", "kaspersky", "eset", "crowdstrike", "ms_defender"],
+      "explanation": "Шифрувальники вимагають поведінкового захисту й відкату змін — це штатна функція провідних NGAV/EDR."
+    },
+    {
+      "id": "R19",
+      "name": "Ransomware: досвід Trellix",
+      "weight": 14,
+      "conditions": { "risks": ["ransomware"] },
+      "targets": ["trellix"],
+      "explanation": "Trellix має поведінковий захист і правила блокування ransomware, але поступається лідерам за швидкістю реагування."
+    },
+    {
+      "id": "R20",
+      "name": "Ransomware: сигнатурний антивірус недостатній",
+      "weight": -12,
+      "conditions": { "risks": ["ransomware"] },
+      "targets": ["clamav"],
+      "explanation": "ClamAV сигнатурний і не зупиняє нові шифрувальники за поведінкою."
+    },
+    {
+      "id": "R21",
+      "name": "APT: потрібен EDR/XDR",
+      "weight": 30,
+      "conditions": { "risks": ["apt"] },
+      "targets": ["crowdstrike"],
+      "explanation": "Проти APT потрібні EDR/XDR з телеметрією, threat hunting і реагуванням — це ядро платформи CrowdStrike Falcon."
+    },
+    {
+      "id": "R22",
+      "name": "APT: корпоративний досвід Trellix",
+      "weight": 18,
+      "conditions": { "risks": ["apt"] },
+      "targets": ["trellix"],
+      "explanation": "Trellix має корпоративні модулі проти складних атак, але потребує зрілого SOC для повного використання."
+    },
+    {
+      "id": "R23",
+      "name": "APT: EDR-модулі середнього рівня",
+      "weight": 16,
+      "conditions": { "risks": ["apt"] },
+      "targets": ["sophos", "kaspersky", "bitdefender"],
+      "explanation": "Sophos, Kaspersky і Bitdefender мають EDR-модулі, достатні для більшості цілеспрямованих атак."
+    },
+    {
+      "id": "R24",
+      "name": "APT: базове виявлення",
+      "weight": 8,
+      "conditions": { "risks": ["apt"] },
+      "targets": ["eset", "ms_defender"],
+      "explanation": "ESET і Defender дають базове виявлення, але без повноцінного threat hunting."
+    },
+    {
+      "id": "R25",
+      "name": "APT: ClamAV не захищає",
+      "weight": -30,
+      "conditions": { "risks": ["apt"] },
+      "targets": ["clamav"],
+      "explanation": "ClamAV не має поведінкового аналізу й EDR, тому не захищає від цілеспрямованих APT-атак."
+    },
+    {
+      "id": "R26",
+      "name": "Внутрішні загрози",
+      "weight": 18,
+      "conditions": { "risks": ["insider"] },
+      "targets": ["crowdstrike", "trellix", "sophos", "bitdefender", "kaspersky"],
+      "explanation": "Внутрішні загрози виявляють за допомогою поведінкової аналітики та контролю дій — це EDR/XDR-платформи."
+    },
+    {
+      "id": "R27",
+      "name": "Внутрішні загрози: ClamAV без аналізу дій",
+      "weight": -8,
+      "conditions": { "risks": ["insider"] },
+      "targets": ["clamav"],
+      "explanation": "ClamAV не аналізує дії користувачів і не виявляє зловживання доступами."
+    },
+    {
+      "id": "R28",
+      "name": "Пріоритет — мінімальна вартість",
+      "weight": 22,
+      "conditions": { "priority": ["cost"] },
+      "targets": ["clamav", "ms_defender"],
+      "explanation": "Коли пріоритет — вартість, безкоштовні ClamAV і Defender for Business (у складі Microsoft 365) дають максимальну економію."
+    },
+    {
+      "id": "R29",
+      "name": "Вартість: преміальні платформи дорогі",
+      "weight": -16,
+      "conditions": { "priority": ["cost"] },
+      "targets": ["crowdstrike", "trellix"],
+      "explanation": "CrowdStrike і Trellix мають високу вартість ліцензій і впровадження."
+    },
+    {
+      "id": "R30",
+      "name": "Вартість: комерційні пакети дорожчі",
+      "weight": -8,
+      "conditions": { "priority": ["cost"] },
+      "targets": ["sophos", "kaspersky", "bitdefender"],
+      "explanation": "Sophos, Kaspersky і Bitdefender дорожчі за бюджетні варіанти, хоча й дешевші за преміальні EDR."
+    },
+    {
+      "id": "R31",
+      "name": "Пріоритет — простота впровадження",
+      "weight": 18,
+      "conditions": { "priority": ["ease"] },
+      "targets": ["ms_defender", "eset", "bitdefender", "kaspersky"],
+      "explanation": "Простота впровадження: мінімум налаштувань, хмарна консоль і швидкий старт без окремого сервера."
+    },
+    {
+      "id": "R32",
+      "name": "Простота: складні платформи та ручний ClamAV",
+      "weight": -10,
+      "conditions": { "priority": ["ease"] },
+      "targets": ["crowdstrike", "trellix", "clamav"],
+      "explanation": "CrowdStrike і Trellix вимагають кваліфікованого персоналу, а ClamAV — ручного налаштування."
+    },
+    {
+      "id": "R33",
+      "name": "Пріоритет — максимальне виявлення",
+      "weight": 28,
+      "conditions": { "priority": ["detection"] },
+      "targets": ["crowdstrike"],
+      "explanation": "Максимальне виявлення без компромісів — спеціалізація CrowdStrike Falcon (EDR/XDR і threat intelligence)."
+    },
+    {
+      "id": "R34",
+      "name": "Виявлення: сильні EDR-модулі",
+      "weight": 22,
+      "conditions": { "priority": ["detection"] },
+      "targets": ["sophos", "trellix", "bitdefender"],
+      "explanation": "Sophos, Trellix і Bitdefender забезпечують високий рівень виявлення завдяки EDR-модулям."
+    },
+    {
+      "id": "R35",
+      "name": "Виявлення: сигнатури й евристика",
+      "weight": 14,
+      "conditions": { "priority": ["detection"] },
+      "targets": ["kaspersky", "eset"],
+      "explanation": "Kaspersky та ESET дають сильне сигнатурне й евристичне виявлення, але EDR постачається окремо."
+    },
+    {
+      "id": "R36",
+      "name": "Виявлення: обмежені можливості",
+      "weight": -8,
+      "conditions": { "priority": ["detection"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "Defender for Business і ClamAV поступаються EDR-платформам за глибиною виявлення."
+    },
+    {
+      "id": "R37",
+      "name": "Комплаєнс: корпоративна звітність",
+      "weight": 18,
+      "conditions": { "priority": ["compliance"] },
+      "targets": ["kaspersky", "bitdefender", "trellix"],
+      "explanation": "Kaspersky, Bitdefender і Trellix мають докладні звіти, рольову модель і відповідність поширеним стандартам."
+    },
+    {
+      "id": "R38",
+      "name": "Комплаєнс: сертифікації середнього рівня",
+      "weight": 14,
+      "conditions": { "priority": ["compliance"] },
+      "targets": ["eset", "sophos"],
+      "explanation": "ESET і Sophos мають сертифікації та звітність, достатні для більшості внутрішніх аудитів."
+    },
+    {
+      "id": "R39",
+      "name": "Комплаєнс: базова звітність Defender",
+      "weight": 6,
+      "conditions": { "priority": ["compliance"] },
+      "targets": ["ms_defender"],
+      "explanation": "Defender for Business дає базову звітність у Microsoft 365, але її обмежено для зовнішнього аудиту."
+    },
+    {
+      "id": "R40",
+      "name": "Комплаєнс: ClamAV без звітності",
+      "weight": -12,
+      "conditions": { "priority": ["compliance"] },
+      "targets": ["clamav"],
+      "explanation": "ClamAV не надає звітності й засобів доказу відповідності вимогам."
+    },
+    {
+      "id": "R41",
+      "name": "Низький бюджет",
+      "weight": 24,
+      "conditions": { "budget": ["low"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "За низького бюджету доцільні безкоштовні або вбудовані рішення."
+    },
+    {
+      "id": "R42",
+      "name": "Низький бюджет: преміальні EDR недоступні",
+      "weight": -18,
+      "conditions": { "budget": ["low"] },
+      "targets": ["crowdstrike", "trellix"],
+      "explanation": "Корпоративні EDR-платформи не вкладаються в низький бюджет."
+    },
+    {
+      "id": "R43",
+      "name": "Низький бюджет: комерційні пакети занадто дорогі",
+      "weight": -10,
+      "conditions": { "budget": ["low"] },
+      "targets": ["sophos", "kaspersky", "bitdefender"],
+      "explanation": "Комерційні пакети середнього цінового сегмента перевищують низький бюджет."
+    },
+    {
+      "id": "R44",
+      "name": "Середній бюджет",
+      "weight": 14,
+      "conditions": { "budget": ["medium"] },
+      "targets": ["eset", "bitdefender", "kaspersky", "ms_defender", "sophos"],
+      "explanation": "Середній бюджет дозволяє комерційний пакет із централізованим керуванням і підтримкою."
+    },
+    {
+      "id": "R45",
+      "name": "Середній бюджет: преміальні платформи",
+      "weight": -10,
+      "conditions": { "budget": ["medium"] },
+      "targets": ["crowdstrike", "trellix"],
+      "explanation": "CrowdStrike і Trellix орієнтовані на високий бюджет і великі контракти."
+    },
+    {
+      "id": "R46",
+      "name": "Високий бюджет",
+      "weight": 18,
+      "conditions": { "budget": ["high"] },
+      "targets": ["crowdstrike", "trellix", "sophos", "bitdefender"],
+      "explanation": "За високого бюджету доступні провідні EDR/XDR-платформи з повною підтримкою."
+    },
+    {
+      "id": "R47",
+      "name": "Високий бюджет: безкоштовний ClamAV недоцільний",
+      "weight": -14,
+      "conditions": { "budget": ["high"] },
+      "targets": ["clamav"],
+      "explanation": "Коли бюджет високий, безкоштовний ClamAV не використовує доступні можливості захисту."
+    },
+    {
+      "id": "R48",
+      "name": "Є виділений адміністратор",
+      "weight": 10,
+      "conditions": { "admin_staff": ["yes"] },
+      "targets": ["eset", "bitdefender", "kaspersky", "sophos", "crowdstrike", "trellix"],
+      "explanation": "Наявність адміністратора дозволяє розкрити можливості корпоративної платформи."
+    },
+    {
+      "id": "R49",
+      "name": "Адміністратор є: простота не критична",
+      "weight": -6,
+      "conditions": { "admin_staff": ["yes"] },
+      "targets": ["clamav", "ms_defender"],
+      "explanation": "За наявного адміністратора простота «з коробки» вже не є ключовою перевагою."
+    },
+    {
+      "id": "R50",
+      "name": "Адміністратор зайнятий частково",
+      "weight": 10,
+      "conditions": { "admin_staff": ["partial"] },
+      "targets": ["ms_defender", "eset", "bitdefender"],
+      "explanation": "За часткової зайнятості адміністратора виграють рішення з низькими вимогами до щоденного супроводу."
+    },
+    {
+      "id": "R51",
+      "name": "Часткова зайнятість: складні платформи ризиковані",
+      "weight": -6,
+      "conditions": { "admin_staff": ["partial"] },
+      "targets": ["crowdstrike", "trellix"],
+      "explanation": "CrowdStrike і Trellix потребують постійної кваліфікованої роботи з платформою."
+    },
+    {
+      "id": "R52",
+      "name": "Немає адміністратора",
+      "weight": 20,
+      "conditions": { "admin_staff": ["no"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "Без адміністратора потрібне рішення, яке не вимагає щоденного супроводу."
+    },
+    {
+      "id": "R53",
+      "name": "Без адміністратора: EDR-платформи непридатні",
+      "weight": -12,
+      "conditions": { "admin_staff": ["no"] },
+      "targets": ["crowdstrike", "trellix", "eset", "bitdefender", "kaspersky", "sophos"],
+      "explanation": "Відсутність адміністратора робить складні EDR-платформи ризикованими: ними нема кому керувати."
+    },
+    {
+      "id": "R54",
+      "name": "Мала мережа з низьким бюджетом",
+      "weight": 10,
+      "conditions": { "scale": ["small"], "budget": ["low"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "Поєднання малої мережі й низького бюджету — типовий сценарій для безкоштовних рішень."
+    },
+    {
+      "id": "R55",
+      "name": "Велика мережа з APT-ризиком",
+      "weight": 12,
+      "conditions": { "scale": ["large"], "risks": ["apt"] },
+      "targets": ["crowdstrike", "trellix"],
+      "explanation": "Велика мережа з APT-ризиком потребує корпоративної EDR-платформи з threat hunting."
+    },
+    {
+      "id": "R56",
+      "name": "Велика мережа з APT: спрощені рішення неприпустимі",
+      "weight": -16,
+      "conditions": { "scale": ["large"], "risks": ["apt"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "У цьому сценарії спрощені рішення залишають критичні прогалини в захисті."
+    },
+    {
+      "id": "R57",
+      "name": "Змішане середовище, сервери, централізація",
+      "weight": 10,
+      "conditions": { "os": ["mixed"], "servers": ["yes"], "admin_mode": ["central"] },
+      "targets": ["bitdefender", "eset"],
+      "explanation": "Змішане середовище із серверами за централізованого керування — типовий профіль Bitdefender GravityZone та ESET PROTECT."
+    },
+    {
+      "id": "R58",
+      "name": "Без адміністратора і без централізації",
+      "weight": 8,
+      "conditions": { "admin_staff": ["no"], "admin_mode": ["manual"] },
+      "targets": ["ms_defender", "clamav"],
+      "explanation": "Без адміністратора й централізованого керування перевагу мають прості вбудовані засоби."
+    },
+    {
+      "id": "R59",
+      "name": "Комплаєнс у середній компанії",
+      "weight": 8,
+      "conditions": { "priority": ["compliance"], "scale": ["medium"] },
+      "targets": ["kaspersky", "eset", "bitdefender", "trellix"],
+      "explanation": "Вимоги комплаєнсу в середній компанії зазвичай закривають Kaspersky, ESET, Bitdefender або Trellix."
+    }
+  ],
+  "demo_profiles": [
+    {
+      "id": "enterprise_apt",
+      "title": "Велика розподілена мережа з APT-загрозами",
+      "description": "Понад 500 пристроїв, змішані ОС, серверна інфраструктура, централізоване адміністрування. Пріоритет — виявлення складних атак, бюджет високий, є виділений адміністратор.",
+      "profile": {
+        "scale": "large",
+        "os": "mixed",
+        "servers": "yes",
+        "admin_mode": "central",
+        "risks": ["apt", "ransomware"],
+        "priority": "detection",
+        "budget": "high",
+        "admin_staff": "yes"
+      }
+    },
+    {
+      "id": "small_office",
+      "title": "Мала бухгалтерія з обмеженим бюджетом",
+      "description": "До 30 Windows-комп'ютерів без серверів, адміністрування вручну. Головні ризики — фішинг, пріоритет — мінімальна вартість, бюджет низький, виділеного адміністратора немає.",
+      "profile": {
+        "scale": "small",
+        "os": "windows",
+        "servers": "no",
+        "admin_mode": "manual",
+        "risks": ["phishing"],
+        "priority": "cost",
+        "budget": "low",
+        "admin_staff": "no"
+      }
+    },
+    {
+      "id": "mid_compliance",
+      "title": "Середня компанія з вимогами комплаєнсу",
+      "description": "Близько 200 пристроїв, змішане середовище з серверами, централізоване керування. Ризики — ransomware і внутрішні загрози, пріоритет — відповідність вимогам, бюджет середній, адміністратор зайнятий частково.",
+      "profile": {
+        "scale": "medium",
+        "os": "mixed",
+        "servers": "yes",
+        "admin_mode": "central",
+        "risks": ["ransomware", "insider"],
+        "priority": "compliance",
+        "budget": "medium",
+        "admin_staff": "partial"
+      }
+    }
+  ]
+}
